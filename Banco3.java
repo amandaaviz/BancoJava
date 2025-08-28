@@ -1,7 +1,7 @@
 
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
-/* Declaracao da Classe Banco */
+
 public class Banco3
 {
    static ArrayList alcc = new ArrayList();
@@ -15,7 +15,7 @@ public class Banco3
         String x;
         
     opcao=montaMenu(); 
-    while (opcao!=11)
+    while (opcao!=10)
     { 
      switch(opcao)
      {
@@ -52,10 +52,10 @@ public class Banco3
       case 8:
           transferirParaPoupanca();
           break;
-    case 9: 
+    /*case 9: 
         rendimento();
-        break;
-    case 10:
+        break;*/
+    case 9:
         transferirOutraConta();
         break;
      }
@@ -68,7 +68,7 @@ public class Banco3
    public static int montaMenu()
    {
         int opcao;
-        String x= JOptionPane.showInputDialog("1 - Cadastrar Conta \n2 - Excluir Conta \n3 - Obter Conta \n4 - Ordenar Contas \n5 - Exibir Contas \n6 - Creditar Valor \n7 - Debitar Valor \n8 - Transferir para Poupança \n9 - Verificar Rendimento da Conta Poupança\n 10 - Transferir de uma conta para outra\n 11 - Sair ");
+        String x= JOptionPane.showInputDialog("1 - Cadastrar Conta \n2 - Excluir Conta \n3 - Obter Conta \n4 - Ordenar Contas \n5 - Exibir Contas \n6 - Creditar Valor \n7 - Debitar Valor \n8 - Transferir para Poupança \n 9 - Transferir de uma conta para outra\n 10 - Sair ");
        
        opcao=Integer.parseInt(x);
        return opcao;
@@ -267,7 +267,6 @@ private static ContaPoupanca obterContaP(String numConta)
     
     String contaOrigem = JOptionPane.showInputDialog("Número da conta para realizar a transferência: ");
    
-    //String contaDestino = JOptionPane.showInputDialog("Conta de destino (Poupança): ");
     String x =JOptionPane.showInputDialog("Valor a transferir: "); 
     
     double valor = Double.parseDouble(x);
@@ -275,13 +274,6 @@ private static ContaPoupanca obterContaP(String numConta)
     ContaEspecial origem = obterContaE(contaOrigem);
     ContaPoupanca destino = obterContaP(contaOrigem);
 
-    //for (int i = 0; i < alce.size(); i++) {
-    //    ContaPoupanca cp = (ContaPoupanca) alce.get(i);
-    //    if (cp.getNumero().equals(contaDestino)) {
-    //        destino = cp;
-    //        break;
-    //    }
-    //}
 
     if (origem != null && destino != null) {
         origem.debitar(valor);
@@ -323,11 +315,6 @@ private static void transferirOutraConta()
     }
 }
 
-    private static void rendimento(){
-        String conta = JOptionPane.showInputDialog("Entre com a conta: ");
-           ContaPoupanca cp = obterContaP(conta);
-           cp.renderJuros();
-    }
+
 }
    
-
